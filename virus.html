@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>amor.js</title>
+<style>
+body{
+  margin:0;
+  background:#0b0614;
+  color:#a855f7;
+  font-family: Consolas, monospace;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+#screen{
+  width:640px;
+  line-height:1.8;
+  white-space:pre-wrap;
+}
+.cursor::after{
+  content:"▍";
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink{
+  50%{opacity:0}
+}
+</style>
+</head>
+<body>
+
+<div id="screen" class="cursor"></div>
+
+<script>
+const poema = [
+  "oi amor",
+  "",
+  "seu cabelo é lindo",
+  "tem algo nele que hipnotiza",
+  "",
+  "seus olhos são brilhantes",
+  "",
+  "vc é engraçada, charmosa e bonita",
+  "tem um jeito que ilumina tudo",
+  "e me faz rir sem esforço",
+  "",
+  "vc tem um jeito calmo",
+  "(mentirakk)",
+  "mas passa confiança",
+  "",
+  "eu penso em te beijar",
+  "em segurar vc pela cintura",
+  "em te tocar devagar",
+  "",
+  "tem gente que vira luz",
+  "sem perceber",
+  "",
+  "se eu tivesse que escolher uma luz",
+  "seria a sua",
+  "",
+  "te amo",
+  "",
+  "__PAUSA__",
+  "hoje temkk rs",
+  "",
+  "espero que vc goste",
+  "— de badboy rj para mamãe",
+  "",
+  "__GATO__",
+  "__CASTELO__"
+];
+
+const gato = `
+ /\\_/\\ 
+( o.o )
+ > ^ <
+`;
+
+const castelo = `
+              |>>>                    |>>>
+              |                        |
+          _  _|_  _                _  _|_  _
+         | |_| |_| |              | |_| |_| |
+          \\  .      /              \\ .    .  /
+           \\        /                \\        /
+            |  []  |                  |  []  |
+            |      |                  |      |
+            |  []  |                  |  []  |
+            |      |                  |      |
+     _______|______|__________________|______|______
+`;
+
+let linha = 0;
+let letra = 0;
+const tela = document.getElementById("screen");
+
+function escrever(){
+  if(linha < poema.length){
+
+    if(poema[linha] === "__PAUSA__"){
+      linha++;
+      letra = 0;
+      setTimeout(escrever, 3000);
+      return;
+    }
+
+    if(poema[linha] === "__GATO__"){
+      tela.innerHTML += "\n" + gato + "\n";
+      linha++;
+      setTimeout(escrever, 1500);
+      return;
+    }
+
+    if(poema[linha] === "__CASTELO__"){
+      tela.innerHTML += "\n" + castelo;
+      linha++;
+      return;
+    }
+
+    if(letra < poema[linha].length){
+      tela.innerHTML += poema[linha][letra++];
+      setTimeout(escrever, 80); // velocidade lenta
+    } else {
+      tela.innerHTML += "\n";
+      letra = 0;
+      linha++;
+      setTimeout(escrever, 600);
+    }
+  }
+}
+
+escrever();
+</script>
+
+</body>
+</html>
